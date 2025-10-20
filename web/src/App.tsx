@@ -9,11 +9,20 @@ import Kitchen from './pages/Kitchen'
 import Waiters from './pages/Waiters'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
+import Login from './pages/Login'
+import { RequireAuth } from './components/RequireAuth'
 
 function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route path="/login" element={<Login />} />
+      <Route
+        element={
+          <RequireAuth>
+            <AppLayout />
+          </RequireAuth>
+        }
+      >
         <Route index element={<Dashboard />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="restaurants" element={<Restaurants />} />
